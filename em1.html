@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dev Flight Deck - EM Practice</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+    .card {
+      background: #1e293b;
+      border-left: 4px solid #38bdf8;
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+    }
+    /* Custom CSS: Turns any <em> tag into a glowing badge */
+    em {
+      font-style: normal;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-size: 0.85em;
+    }
+    /* Nested emphasis: <em> inside <strong> turns red */
+    strong em {
+      background: #ef4444;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 Deployment Pre-Flight Check</h1>
+  <p>Wrap the key words in <code>&lt;em&gt;</code> tags below to trigger the warning badges:</p>
+
+  <div class="card">
+    <!-- CHALLENGE 1: Emphasize "staging" so devs don't deploy to production -->
+    <p>1. Deploy this build to the staging server only.</p>
+  </div>
+
+  <div class="card">
+    <!-- CHALLENGE 2: Emphasize "never" inside the strong tag to trigger the RED badge -->
+    <p>2. <strong>Warning: You must never force-push to main.</strong></p>
+  </div>
+
+  <div class="card">
+    <!-- CHALLENGE 3: Emphasize "yesterday" to show the backup is outdated -->
+    <p>3. The last database snapshot was taken yesterday.</p>
+  </div>
+
+  <div class="card">
+    <!-- CHALLENGE 4: Use <i> (not <em>) for the Latin term "status quo" -->
+    <p>4. Leave the current API endpoints as the status quo for now.</p>
+  </div>
+
+</body>
+</html>
