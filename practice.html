@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Enrollment Management</title>
+</head>
+<body>
+
+<h2>Online Course Enrollment Management System</h2>
+
+<label>Select Department:</label>
+
+<select id="department" onchange="displayStudents()">
+    <option value="CSE">CSE</option>
+    <option value="IT">IT</option>
+</select>
+
+<h3>Filtered Student Records</h3>
+<p id="students"></p>
+
+<h3>JavaScript Students</h3>
+<p id="names"></p>
+
+<h3>Total Enrolled in JavaScript</h3>
+<p id="count"></p>
+
+<script>
+
+const enrollments = [
+    {studentName:"Arun", rollNumber:"101", courseName:"JavaScript", department:"CSE", status:"Enrolled"},
+    {studentName:"Priya", rollNumber:"102", courseName:"React JS", department:"CSE", status:"Enrolled"},
+    {studentName:"Kumar", rollNumber:"103", courseName:"JavaScript", department:"CSE", status:"Pending"},
+    {studentName:"Divya", rollNumber:"104", courseName:"Python", department:"IT", status:"Enrolled"},
+    {studentName:"Ravi", rollNumber:"105", courseName:"Python", department:"IT", status:"Enrolled"}
+];
+
+function displayStudents() {
+
+    let dept = document.getElementById("department").value;
+
+    // filter()
+    let filtered = enrollments.filter(
+        student => student.department === dept
+    );
+
+    // map()
+    let jsStudents = filtered.filter(
+        student => student.courseName === "JavaScript"
+    ).map(student => student.studentName);
+
+    // reduce()
+    let total = jsStudents.reduce(
+        (count, name) => count + 1, 0
+    );
+
+    document.getElementById("students").innerHTML =
+        filtered.map(s => s.studentName).join(", ");
+
+    document.getElementById("names").innerHTML =
+        jsStudents.join(", ");
+
+    document.getElementById("count").innerHTML = total;
+}
+
+displayStudents();
+
+</script>
+
+</body>
+</html>
